@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1A4314"> <ImageView
+    android:id="@+id/imgLogo"
+    android:layout_width="60dp"
+    android:layout_height="60dp"
+    android:layout_marginTop="40dp"
+    android:layout_marginStart="24dp"
+    android:src="@android:drawable/ic_menu_myplaces"
+    app:tint="#FFFFFF"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/txtWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:text="Salut, Jucător!"
+        android:textColor="#FFFFFF"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@+id/imgLogo"
+        app:layout_constraintStart_toEndOf="@+id/imgLogo" />
+
+    <TextView
+        android:id="@+id/txtPoints"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Puncte ATP: 1250"
+        android:textColor="#C0CA33"
+        android:textSize="16sp"
+        android:textStyle="italic"
+        app:layout_constraintTop_toBottomOf="@+id/txtWelcome"
+        app:layout_constraintStart_toStartOf="@+id/txtWelcome" />
+
+    <View
+        android:id="@+id/divider"
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginHorizontal="24dp"
+        android:background="#4CAF50"
+        app:layout_constraintTop_toBottomOf="@+id/imgLogo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+<!--    <Button-->
+<!--        android:id="@+id/btnViewMatches"-->
+<!--        android:layout_width="0dp"-->
+<!--        android:layout_height="70dp"-->
+<!--        android:layout_marginHorizontal="32dp"-->
+<!--        android:layout_marginTop="40dp"-->
+<!--        android:backgroundTint="#FFFFFF"-->
+<!--        android:text="Meciuri Disponibile"-->
+<!--        android:textColor="#1A4314"-->
+<!--        android:textSize="16sp"-->
+<!--        android:textStyle="bold"-->
+<!--        app:cornerRadius="15dp"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/divider" />-->
+
+<!--    <Button-->
+<!--        android:id="@+id/btnMyEntries"-->
+<!--        android:layout_width="0dp"-->
+<!--        android:layout_height="70dp"-->
+<!--        android:layout_marginTop="16dp"-->
+<!--        android:backgroundTint="#6A1B9A"-->
+<!--        android:text="Înscrierile Mele"-->
+<!--        android:textColor="#FFFFFF"-->
+<!--        android:textSize="16sp"-->
+<!--        android:textStyle="bold"-->
+<!--        app:cornerRadius="15dp"-->
+<!--        app:layout_constraintEnd_toEndOf="@+id/btnViewMatches"-->
+<!--        app:layout_constraintStart_toStartOf="@+id/btnViewMatches"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/btnViewMatches" />-->
+
+    <Button
+        android:id="@+id/btnViewProfiles"
+        android:layout_width="0dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="#43A047"
+        android:text="Profiluri Jucători"
+        android:textColor="#FFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:cornerRadius="15dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/divider" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:text="Wimbledon Tournament App 2026"
+        android:textColor="#81C784"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
