@@ -8,5 +8,6 @@ data class Meci(
     val locuriDisponibile: Int,
     val puncteATPminime: Int,
     val turneu: Turneu,
-    val teren: Teren
+    val teren: Teren,
+    val arbitri: List<Arbitru> = emptyList()
 )

@@ -3,6 +3,8 @@ package com.tenis.wimbledon.model;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "meciuri")
@@ -27,6 +29,14 @@ public class Meci {
     @ManyToOne
     @JoinColumn(name = "teren_id")
     private Teren teren;
+
+    @ManyToMany
+    @JoinTable(
+            name = "meciuri_arbitri", // Numele tabelului de legătură
+            joinColumns = @JoinColumn(name = "meci_id"), // Cheia din acest tabel
+            inverseJoinColumns = @JoinColumn(name = "arbitru_id") // Cheia din celălalt tabel
+    )
+    private List<Arbitru> arbitri = new ArrayList<>();
 
     public Meci() {}
 
@@ -54,5 +64,8 @@ public class Meci {
 
     public int getPuncteATPminime() { return puncteATPminime; }
     public void setPuncteATPminime(int puncteATPminime) { this.puncteATPminime = puncteATPminime; }
+
+    public List<Arbitru> getArbitri() { return arbitri; }
+    public void setArbitri(List<Arbitru> arbitri) { this.arbitri = arbitri; }
 
 }

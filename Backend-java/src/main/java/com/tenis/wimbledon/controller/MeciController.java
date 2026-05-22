@@ -57,4 +57,14 @@ public class MeciController {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+
+    @PutMapping("/{id}/asociaza-arbitri")
+    public ResponseEntity<?> asociazaArbitri(@PathVariable Long id, @RequestBody List<Long> idUriArbitri) {
+        try {
+            meciService.asociazaArbitriLaMeci(id, idUriArbitri);
+            return ResponseEntity.ok("Arbitrii au fost asociați cu succes!");
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().body("Eroare la asociere: " + e.getMessage());
+        }
+    }
 }

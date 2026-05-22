@@ -31,6 +31,9 @@
         <activity android:name=".AdaugareMeciActivity" />
         <activity android:name=".AdaugareTurneuActivity" />
         <activity android:name=".ModificaMeciActivity" />
+        <activity android:name=".VizualizareMeciuriActivity" />
+        <activity android:name=".InscrierileMeleActivity" />
+        <activity android:name=".InscrieriManagerActivity" />
     </application>
 
 </manifest>

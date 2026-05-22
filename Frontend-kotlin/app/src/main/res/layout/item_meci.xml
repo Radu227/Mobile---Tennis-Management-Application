@@ -41,27 +41,27 @@
             android:textColor="#555555"
             android:textSize="14sp" />
 
-<!--        <LinearLayout-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:orientation="horizontal"-->
-<!--            android:layout_marginTop="8dp">-->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
 
-<!--            <TextView-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:text="Arbitru Principal: "-->
-<!--                android:textColor="#333333"-->
-<!--                android:textStyle="bold"/>-->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Arbitru/Arbitri: "
+                android:textColor="#333333"
+                android:textStyle="bold"/>
 
-<!--            <TextView-->
-<!--                android:id="@+id/txtNumeArbitru"-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:text="NEATRIBUIT"-->
-<!--                android:textColor="#D32F2F"-->
-<!--                android:textStyle="bold"/>-->
-<!--        </LinearLayout>-->
+            <TextView
+                android:id="@+id/txtNumeArbitru"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NEATRIBUIT"
+                android:textColor="#D32F2F"
+                android:textStyle="bold"/>
+        </LinearLayout>
 
         <View
             android:layout_width="match_parent"
@@ -75,18 +75,18 @@
             android:orientation="horizontal"
             android:weightSum="3">
 
-<!--            <Button-->
-<!--                android:id="@+id/btnAssignReferee"-->
-<!--                android:layout_width="0dp"-->
-<!--                android:layout_height="40dp"-->
-<!--                android:layout_weight="1.4"-->
-<!--                android:backgroundTint="#6A1B9A"-->
-<!--                android:text="Arbitru"-->
-<!--                android:textColor="#FFFFFF"-->
-<!--                android:textSize="10sp"-->
-<!--                android:padding="0dp"-->
-<!--                app:cornerRadius="6dp"-->
-<!--                android:layout_marginEnd="4dp"/>-->
+            <Button
+                android:id="@+id/btnAssignReferee"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1.4"
+                android:backgroundTint="#6A1B9A"
+                android:text="Arbitru"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp"
+                android:padding="0dp"
+                app:cornerRadius="6dp"
+                android:layout_marginEnd="4dp"/>
 
             <Button
                 android:id="@+id/btnEditMatch"
@@ -107,7 +107,7 @@
                 android:layout_height="40dp"
                 android:layout_weight="0.8"
                 android:backgroundTint="#D32F2F"
-                android:text="Șterge"
+                android:text="Sterge"
                 android:textColor="#FFFFFF"
                 android:textSize="10sp"
                 android:padding="0dp"

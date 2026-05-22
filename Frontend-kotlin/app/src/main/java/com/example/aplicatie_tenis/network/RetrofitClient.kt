@@ -5,7 +5,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
     //pentru telefon fizic
-    private const val BASE_URL = "http://192.168.1.130:8080/"
+    private const val BASE_URL = "http://10.51.0.91:8080/"
+
     //pentru emulator
     //private const val BASE_URL = "http://10.0.2.2:8080/"
 

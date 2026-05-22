@@ -9,12 +9,14 @@ O aplicație Full-Stack (Client-Server) dezvoltată pentru gestionarea eficient�
 * Interfață: **XML** (ConstraintLayout, LinearLayout, ScrollView, RecyclerView)
 * Arhitectură: Client-Server, utilizând **Retrofit** pentru apeluri de rețea HTTP și **Coroutines** pentru operațiuni asincrone.
 * Design Patterns: Adapter Pattern (pentru afișarea dinamică a listelor).
+* Componente UI dinamice (`CountDownTimer`) pentru actualizarea stării în timp real și rezolvarea problemelor de reciclare vizuală în Adaptere.
 
 **Backend (Server Java):**
 * Limbaj: **Java 17+**
 * Framework: **Spring Boot**
 * Acces la date: **Spring Data JPA / Hibernate**
 * Arhitectură: MVC (Model-View-Controller) / RESTful API.
+* Server-Side Time Calculation (sincronizarea timpului direct pe server cu `@Transient`), protecție împotriva "Race Conditions" la validarea bazei de date.
 
 **Baza de date:**
 * **PostgreSQL** (Bază de date relațională).
@@ -34,10 +36,15 @@ O aplicație Full-Stack (Client-Server) dezvoltată pentru gestionarea eficient�
 * **Ștergere Meci (Delete):** Ștergerea sigură a unui meci din baza de date, cu un dialog de confirmare (`AlertDialog`) pentru a preveni acțiunile accidentale.
 * **Adăugare Turneu:** Capacitatea de a crea turnee noi în sistem, cu validare împotriva numelor duplicate.
 * **Legendă Dinamică (Progressive Disclosure):** Secțiuni de tip "Acordeon" (Expandable Views) pentru a vizualiza rapid ID-urile Turneelor și Terenurilor disponibile direct din ecranul principal.
+* **Gestionare și Confirmare Înscrieri:** Sistem securizat prin care managerul aprobă sau respinge cererile de înscriere. Include un cronometru de 30 de secunde, cu validarea timpului scurs și a locurilor direct pe server. **Dacă timpul alocat expiră, serverul respinge automat cererea de înscriere.**
+* **Alocare Arbitri:** Funcționalitate de selectare și asociere a arbitrilor disponibili pentru un anumit meci, direct din interfață.
 
 ### 🎾 Rol Jucător (Interacțiune și Profil)
 * **Vizualizare Profil:** Afișarea detaliilor pentru orice jucător înregistrat în sistem (sistem de vizualizare publică a profilurilor).
 * **Actualizare Poză de Profil:** Posibilitatea încărcării sau schimbării fotografiei de avatar. Această acțiune este restricționată și disponibilă exclusiv utilizatorului logat pe propriul profil.
+* **Vizualizare și Filtrare Meciuri:** Jucătorul vede doar meciurile la care nu este încă înscris și care mai au locuri disponibile (meciurile cu 0 locuri dispar automat). De asemenea, lista poate fi filtrată pe server în funcție de punctele ATP.
+* **Înscriere la Meciuri:** Jucătorul poate trimite o cerere de participare doar pentru meciurile eligibile (unde punctajul său ATP curent este mai mare sau egal cu pragul minim de puncte ATP cerut de meci). Această acțiune trimite cererea către manager și declanșează cronometrul de 30 de secunde.
+* **Monitorizare Înscrieri Proprii:** Un panou unde jucătorul își poate vedea cererile și statusul lor ("IN_ASTEPTARE", "ACCEPTAT", "RESPINS"). Cererile în așteptare afișează un cronometru live sincronizat cu decizia managerului. **Dacă cele 30 de secunde trec fără o acțiune din partea managerului, cererea devine automat "RESPINSĂ".**
 
 ---
 

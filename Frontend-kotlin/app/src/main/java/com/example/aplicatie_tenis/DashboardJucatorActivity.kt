@@ -31,5 +31,25 @@ class DashboardJucatorActivity : AppCompatActivity() {
 
             startActivity(intentProfil)
         }
+
+        val btnViewMatches = findViewById<Button>(R.id.btnViewMatches)
+        btnViewMatches.setOnClickListener {
+            val intentMeciuri = Intent(this, VizualizareMeciuriActivity::class.java)
+
+            // Trimitem ID-ul, dar si NUMELE si PUNCTELE ca sa le poata afisa
+            intentMeciuri.putExtra("USER_ID", userId)
+            intentMeciuri.putExtra("USER_NAME", userName)
+            intentMeciuri.putExtra("USER_POINTS", userPoints)
+
+            startActivity(intentMeciuri)
+        }
+
+        //Logica pentru inscireri
+        val btnMyEntries = findViewById<Button>(R.id.btnMyEntries)
+        btnMyEntries.setOnClickListener {
+            val intentInscrieri = Intent(this, InscrierileMeleActivity::class.java)
+            intentInscrieri.putExtra("USER_ID", userId) // Trimitem ID-ul
+            startActivity(intentInscrieri)
+        }
     }
 }

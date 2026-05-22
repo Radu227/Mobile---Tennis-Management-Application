@@ -10,6 +10,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aplicatie_tenis.network.RetrofitClient
 import kotlinx.coroutines.launch
+import com.example.aplicatie_tenis.model.Arbitru
+import com.example.aplicatie_tenis.adapter.MeciAdapter
 
 class GestionareMeciuriManagerActivity : AppCompatActivity() {
 
@@ -48,6 +50,9 @@ class GestionareMeciuriManagerActivity : AppCompatActivity() {
                 intent.putExtra("ID_TEREN", meciDeEditat.teren.id)
 
                 startActivity(intent)
+            },
+            { meciPentruArbitru ->
+                incarcaArbitriSiArataDialog(meciPentruArbitru)
             }
         )
         rvMeciuri.adapter = meciAdapter
@@ -161,6 +166,80 @@ class GestionareMeciuriManagerActivity : AppCompatActivity() {
                 }
             } catch (e: Exception) {
                 Toast.makeText(this@GestionareMeciuriManagerActivity, "Eroare rețea", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    // Functia cere arbitrii de la server si deschide dialogul
+    private fun incarcaArbitriSiArataDialog(meci: com.example.aplicatie_tenis.model.Meci) {
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.instance.getTotiArbitrii()
+
+                if (response.isSuccessful && response.body() != null) {
+                    val listaArbitri = response.body()!!
+                    arataDialogSelectieArbitri(meci, listaArbitri)
+                } else {
+                    Toast.makeText(this@GestionareMeciuriManagerActivity, "Nu am putut incarca arbitrii", Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(this@GestionareMeciuriManagerActivity, "Eroare retea arbitri: ${e.message}", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    //Functia deseneaza fereastra cu casute de bifat
+    private fun arataDialogSelectieArbitri(meci: com.example.aplicatie_tenis.model.Meci, totiArbitrii: List<Arbitru>) {
+        //Formatam numele pentru afisare in lista: "Nume (X ani exp)"
+        val numeArbitriArray = totiArbitrii.map { "${it.nume} (${it.aniExperienta} ani)" }.toTypedArray()
+
+        //Un vector in care tinem minte care e bifat si care nu
+        val selectati = BooleanArray(totiArbitrii.size)
+
+        //Pre-bifam arbitrii care sunt DEJA asociati acestui meci
+        for (i in totiArbitrii.indices) {
+            if (meci.arbitri.any { it.id == totiArbitrii[i].id }) {
+                selectati[i] = true
+            }
+        }
+
+        val builder = androidx.appcompat.app.AlertDialog.Builder(this)
+        builder.setTitle("Asociaza Arbitri")
+
+        //Face lista cu Checkbox-uri
+        builder.setMultiChoiceItems(numeArbitriArray, selectati) { _, pozitie, esteBifat ->
+            selectati[pozitie] = esteBifat // Actualizam starea daca managerul bifeaza/debifeaza
+        }
+
+        builder.setPositiveButton("Salveaza") { _, _ ->
+            //Cand da save, adunam ID-urile tuturor celor bifati
+            val idUriTrimiseLaServer = mutableListOf<Long>()
+            for (i in selectati.indices) {
+                if (selectati[i]) {
+                    idUriTrimiseLaServer.add(totiArbitrii[i].id)
+                }
+            }
+            //Trimitem noile date la server
+            salveazaArbitriiPeServer(meci.id, idUriTrimiseLaServer)
+        }
+
+        builder.setNegativeButton("Anuleaza", null)
+        builder.create().show()
+    }
+
+    //Functia trimite id-urile catre Spring Boot
+    private fun salveazaArbitriiPeServer(idMeci: Long, idUriArbitri: List<Long>) {
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.instance.asociazaArbitriLaMeci(idMeci, idUriArbitri)
+                if (response.isSuccessful) {
+                    Toast.makeText(this@GestionareMeciuriManagerActivity, "Arbitri salvati!", Toast.LENGTH_SHORT).show()
+                    incarcaMeciuriDeLaServer() // Reincarcam lista de meciuri ca sa se actualizeze UI-ul
+                } else {
+                    Toast.makeText(this@GestionareMeciuriManagerActivity, "Eroare la salvare arbitri", Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(this@GestionareMeciuriManagerActivity, "Eroare retea: ${e.message}", Toast.LENGTH_LONG).show()
             }
         }
     }

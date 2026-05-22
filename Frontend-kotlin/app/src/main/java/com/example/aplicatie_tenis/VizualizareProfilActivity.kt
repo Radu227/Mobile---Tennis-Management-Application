@@ -108,7 +108,7 @@ class VizualizareProfilActivity : AppCompatActivity() {
 
                 //Resetez imaginea de profil
                 if (it.pozaProfil != null) {
-                    val urlPoza = "http://192.168.1.130:8080/api/utilizatori/poza/${it.pozaProfil}"
+                    val urlPoza = "http://10.51.0.91:8080/api/utilizatori/poza/${it.pozaProfil}"
                     imageView.load(urlPoza) {
                         placeholder(android.R.drawable.ic_menu_gallery)
                         error(android.R.drawable.ic_menu_report_image)

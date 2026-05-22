@@ -1,8 +1,10 @@
 package com.tenis.wimbledon.service;
 
+import com.tenis.wimbledon.model.Arbitru;
 import com.tenis.wimbledon.model.Meci;
 import com.tenis.wimbledon.model.Teren;
 import com.tenis.wimbledon.model.Turneu;
+import com.tenis.wimbledon.repository.ArbitruRepository;
 import com.tenis.wimbledon.repository.MeciRepository;
 import com.tenis.wimbledon.repository.TerenRepository;
 import com.tenis.wimbledon.repository.TurneuRepository;
@@ -73,5 +75,20 @@ public class MeciService {
         meciExistent.setTeren(terenRepository.findById(idTeren).get());
 
         return meciRepository.save(meciExistent);
+    }
+
+    @Autowired
+    private ArbitruRepository arbitruRepository;
+
+    public void asociazaArbitriLaMeci(Long idMeci, List<Long> idUriArbitri) throws Exception {
+        //Cauta meciul
+        Meci meci = meciRepository.findById(idMeci)
+                .orElseThrow(() -> new Exception("Meciul cu ID " + idMeci + " nu există!"));
+
+        List<Arbitru> arbitriGasiti = arbitruRepository.findAllById(idUriArbitri);
+
+        meci.setArbitri(arbitriGasiti);
+
+        meciRepository.save(meci);
     }
 }
